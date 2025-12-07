@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية - MHSSN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* الخطوط والألوان الأساسية */
+        body {
+            font-family: 'Oswald', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1a1a1a;
+            text-align: left; 
+            /* الخلفية الأساسية (الخارجية - مستوحاة من الإنستجرام) */
+            background: linear-gradient(135deg, #FFD07A 0%, #FD1D1D 35%, #833AB4 65%, #C13584 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 650px; 
+            /* 🔴 التغيير هنا: الخلفية الداخلية بمزيج من الأبيض والأسود (رمادي فاتح) */
+            background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%); 
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* تنسيق عناوين الأقسام (بالعربية) */
+        .section-title {
+            font-family: 'Droid Arabic Kufi', sans-serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #3b5998;
+            text-align: right; 
+            margin-bottom: 30px;
+            padding-bottom: 5px;
+            border-bottom: 4px dashed #ff9a8d;
+        }
+        
+        /* ------------------------------------------- */
+        /* فئة الأزرار الموحدة */
+        /* ------------------------------------------- */
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .custom-button {
+            width: calc(50% - 10px); 
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px; 
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .custom-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.05);
+        }
+        
+        /* تنسيق الأزرار من اليسار لليمين */
+        .custom-button .label {
+            margin-right: 10px;
+            opacity: 0.9;
+        }
+        .custom-button .value {
+            flex-grow: 1; 
+            text-align: right; 
+            padding-right: 10px;
+        }
+        
+        /* ------------------------------------------- */
+        /* تنسيق الأيقونات والحركات */
+        /* ------------------------------------------- */
+        .custom-button .icon {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+            order: -1; 
+            margin-right: 15px;
+            animation: none; 
+            transition: transform 0.4s ease;
+        }
+        
+        /* حركة تغيير الألوان العشوائي لأيقونات المعلومات فقط */
+        @keyframes color-cycle {
+            0% { color: #FF4500; }
+            15% { color: #1E90FF; }
+            30% { color: #FF1493; }
+            45% { color: #32CD32; }
+            60% { color: #FFD700; }
+            80% { color: #8A2BE2; }
+            100% { color: #FF4500; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .info-button .icon {
+            animation: pulse 2s infinite ease-in-out, color-cycle 6s infinite linear; 
+        }
+
+        /* حركة الاهتزاز (Swing) لأيقونات الحسابات عند مرور الفأرة */
+        .social-button:hover .icon {
+            animation: swing 0.8s ease-in-out; 
+        }
+
+        @keyframes swing {
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(5deg); }
+            80% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        /* تنسيق أزرار الحسابات */
+        .social-button {
+            flex-direction: row-reverse; 
+            justify-content: flex-end;
+            text-align: right;
+        }
+        .social-button .icon {
+            order: 1; 
+            margin-left: 15px;
+            margin-right: 0;
+        }
+        .social-button .app-name {
+            flex-grow: 1; 
+            text-align: left;
+        }
+
+        /* ألوان الأزرار (باقية كما هي) */
+        .info-1 { background: linear-gradient(45deg, #1e90ff, #00bfff); }
+        .info-2 { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+        .info-3 { background: linear-gradient(45deg, #00b300, #38e038); }
+        .info-4 { background: linear-gradient(45deg, #4b6cb7, #182848); }
+        .telegram { background-color: #229ED9; }
+        .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .pinterest { background-color: #E60023; }
+        .pubg { background: linear-gradient(45deg, #ff9e00, #e67e22); cursor: default; }
+
+        /* تنسيق خاص لشاشات الجوال */
+        @media (max-width: 600px) {
+            .custom-button {
+                width: 100%;
+            }
+        }
+    </style>
+    </head>
+<body>
+    <div class="container">
+        
+        <h1 class="section-title">معلوماتي 🧑‍💻</h1>
+        <div class="buttons-container">
+            
+            <div class="custom-button info-1 info-button">
+                <i class="fa-solid fa-user icon"></i>
+                <span class="label">NAME /</span>
+                <span class="value">MHSSN</span>
+                <i class="fa-solid fa-check-circle icon"></i>
+            </div>
+            
+            <div class="custom-button info-2 info-button">
+                <i class="fa-solid fa-star icon"></i>
+                <span class="label">AGE /</span>
+                <span class="value">18</span>
+                <i class="fa-solid fa-heart icon"></i>
+            </div>
+            
+            <div class="custom-button info-3 info-button">
+                <i class="fa-solid fa-calendar-alt icon"></i>
+                <span class="label">BIRTH /</span>
+                <span class="value">2008-10</span>
+                <i class="fa-solid fa-cake-candles icon"></i>
+            </div>
+            
+            <div class="custom-button info-4 info-button">
+                <i class="fa-solid fa-map-marker-alt icon"></i>
+                <span class="label">FROM /</span>
+                <span class="value">IRAQ</span>
+                <i class="fa-solid fa-flag icon"></i>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2 class="section-title">حساباتي 🔗</h2>
+        <div class="buttons-container social-buttons-group">
+            
+            <a href="https://t.me/f_4666" target="_blank" class="custom-button telegram social-button">
+                <i class="fa-brands fa-telegram icon"></i>
+                <span class="app-name">TELEGRAM</span>
+            </a>
+            
+            <a href="https://www.instagram.com/l._d0?igsh=MTFycnNpODJpc284OA==" target="_blank" class="custom-button instagram social-button">
+                <i class="fa-brands fa-instagram icon"></i>
+                <span class="app-name">INSTAGRAM</span>
+            </a>
+            
+            <a href="https://www.pinterest.com/DO_OP13/" target="_blank" class="custom-button pinterest social-button">
+                <i class="fa-brands fa-pinterest icon"></i>
+                <span class="app-name">PINTEREST (DO_OP13)</span>
+            </a>
+            
+            <div class="custom-button pubg social-button">
+                <i class="fa-solid fa-gamepad icon"></i>
+                <span class="app-name">PUBG 51381356848</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
